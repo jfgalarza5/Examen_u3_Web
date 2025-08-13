@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Lista de Teléfonos</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</h:head>
+
+<h:body class="bg-gray-100 min-h-screen p-8">
+    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-lg p-6">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6"> Lista de Telefonos</h1>
+
+        <h:link outcome="nuevo.xhtml"
+                value="Nuevo Telefono"
+                styleClass="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition" />
+
+        <h:form class="mt-6">
+            <h:dataTable value="#{telefonoBean.listaTelefonos}"
+                         var="t"
+                         styleClass="min-w-full border border-gray-300 rounded-lg overflow-hidden">
+
+                <!-- ID -->
+                <h:column>
+                    <f:facet name="header">
+                        <span class="bg-gray-200 px-4 py-2 font-semibold text-gray-700 block">ID</span>
+                    </f:facet>
+                    <span class="px-4 py-2 block border-b border-gray-200">#{t.id}</span>
+                </h:column>
+
+                <!-- Nombre -->
+                <h:column>
+                    <f:facet name="header">
+                        <span class="bg-gray-200 px-4 py-2 font-semibold text-gray-700 block">Nombre</span>
+                    </f:facet>
+                    <span class="px-4 py-2 block border-b border-gray-200">#{t.nombre}</span>
+                </h:column>
+
+                <!-- Precio -->
+                <h:column>
+                    <f:facet name="header">
+                        <span class="bg-gray-200 px-4 py-2 font-semibold text-gray-700 block">Precio</span>
+                    </f:facet>
+                    <span class="px-4 py-2 block border-b border-gray-200">$#{t.precio}</span>
+                </h:column>
+
+                <!-- Stock -->
+                <h:column>
+                    <f:facet name="header">
+                        <span class="bg-gray-200 px-4 py-2 font-semibold text-gray-700 block">Stock</span>
+                    </f:facet>
+                    <span class="px-4 py-2 block border-b border-gray-200">#{t.stock}</span>
+                </h:column>
+
+                <!-- Acciones -->
+                <h:column>
+                    <f:facet name="header">
+                        <span class="bg-gray-200 px-4 py-2 font-semibold text-gray-700 block text-center">Acciones</span>
+                    </f:facet>
+                    <div class="px-4 py-2 flex justify-center items-center space-x-3 border-b border-gray-200">
+                        <h:commandLink value="Editar"
+                                       action="#{telefonoBean.prepararEditar(t.id)}"
+                                       styleClass="px-3 py-1 border border-gray-400 rounded-md text-gray-700 hover:bg-gray-100 transition" />
+                        <h:commandLink value="Eliminar"
+                                       action="#{telefonoBean.eliminar(t.id)}"
+                                       styleClass="px-3 py-1 border border-gray-400 rounded-md text-gray-700 hover:bg-gray-100 transition" />
+                    </div>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </div>
+</h:body>
+</html>
